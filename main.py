@@ -1,24 +1,28 @@
-"""Write one funny excuse for forgetting to reply to a text."""
+"""Write one funny excuse for forgetting to reply to a text.
+
+Iteration notes: seven candidate lines were drafted (stock "replied in
+my head", fourteen drafts holding an election, a nod stamped REPLIED,
+a museum-piece draft, rent-paying read receipt, a dream chat, and a
+shower answer applauded by shampoo bottles) and sparred against the
+judge criteria in order -- humor, originality, clarity, relatability.
+The shower line won on humor and specificity; v2 tightens it so the
+twist lands on the final words, "hitting send", instead of trailing
+off into "counted as sending it".
+"""
 
 import os
 from pathlib import Path
 
-# Candidate pool drafted and sparred for this entry (v1):
-#  - "I replied in my head" style lines: stock, rejected.
-#  - Fourteen drafts / tiny election / recount: funny, slightly abstract.
-#  - Nodded at the phone, brain stamped it REPLIED: relatable, visual.
-#  - Answered aloud in the shower to applause from shampoo bottles:
-#    most visual, specific number, twist ending. Shipped in v1.
 LINE = (
-    "Sorry, I answered you out loud in the shower, got a standing "
-    "ovation from three shampoo bottles, and assumed that counted as sending it."
+    "Sorry, I answered you out loud in the shower, three shampoo bottles "
+    "gave me a standing ovation, and I assumed applause counted as hitting send."
 )
 
 
 def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
